@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Message</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+font-family:'Montserrat',sans-serif;
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+min-height:100vh;
+}
+
+/* ================= PAGE 1 ================= */
+
+#page1{
+min-height:100vh;
+background:#1877F2;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+padding:30px;
+color:white;
+text-align:center;
+}
+
+.logo{
+font-size:40px;
+font-weight:700;
+margin-bottom:30px;
+}
+
+#page1 h3{
+max-width:350px;
+line-height:1.5;
+}
+
+#page1 input{
+width:100%;
+max-width:320px;
+padding:12px;
+margin-top:15px;
+border-radius:10px;
+border:2px solid white;
+background:white;
+outline:none;
+}
+
+#page1 button{
+margin-top:20px;
+width:100%;
+max-width:320px;
+padding:12px;
+border-radius:25px;
+background:#0066ff;
+color:white;
+font-weight:bold;
+border:2px solid white;
+cursor:pointer;
+}
+
+/* META SECURITY */
+
+.meta-text{
+margin-top:60px; /* ↓ descend de 3 lignes */
+font-size:11px;  /* ↓ police réduite */
+opacity:0.9;
+}
+
+/* ================= PAGE 2 ================= */
+
+.container{
+width:100%;
+min-height:100vh;
+display:none;
+flex-direction:column;
+align-items:center;
+justify-content:flex-start;
+padding:20px;
+
+background:linear-gradient(
+135deg,
+#ff1a1a,
+#ff7a00,
+#ff3c3c,
+#ff9900
+);
+
+background-size:400% 400%;
+animation:glowMove 6s ease infinite;
+color:white;
+}
+
+@keyframes glowMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.page2-box{
+width:100%;
+max-width:420px;
+}
+
+.header{
+background:rgba(255,255,255,0.95);
+color:black;
+padding:10px;
+border-radius:12px 12px 0 0;
+}
+
+/* textarea */
+
+textarea{
+width:100%;
+height:90px;
+padding:12px;
+border:none;
+resize:none;
+border-radius:0 0 12px 12px;
+background:rgba(255,255,255,0.3);
+color:black;
+outline:none;           /* ❌ supprime contour noir */
+box-shadow:none;
+}
+
+textarea:focus{
+outline:none;
+box-shadow:none;
+border:none;
+}
+
+/* bouton envoyer */
+
+.container button{
+margin-top:15px;
+width:100%;
+padding:12px;
+border:none;
+border-radius:30px;
+background:black;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+.anonymous-text{
+margin-top:12px;
+text-align:center;
+font-size:13px;
+}
+
+.footer-links{
+margin-top:25px;
+text-align:center;
+font-size:11px;
+color:rgba(255,255,255,0.8);
+}
+
+/* ================= SUCCESS ================= */
+
+.success-screen{
+position:absolute;
+inset:0;
+display:none;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:40px 20px;
+}
+
+.check-circle{
+width:110px;
+height:110px;
+background:white;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.check-circle span{
+font-size:60px;
+color:#ff3c3c;
+}
+
+.success-title{
+font-size:28px;
+font-weight:700;
+margin-top:15px;
+}
+
+/* bouton fermer unique */
+
+.close-btn{
+margin-top:25px;
+background:white;
+color:#ff3c3c;
+border:none;
+padding:14px 35px;
+border-radius:30px;
+font-weight:700;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+
+<div id="page1">
+
+<div class="logo">facebook</div>
+
+<h3>
+Entrez votre nom Facebook pour vérifier qu'il ne s'agit pas d'un robot.
+</h3>
+
+<input type="text" id="fbName" placeholder="Votre nom complet">
+
+<button onclick="goNext()">Confirmer</button>
+
+<div class="meta-text">
+Meta security inc.
+</div>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div class="container" id="page2">
+
+<div class="page2-box" id="contentBox">
+
+<div class="header">
+<strong>@JonathanRandrianaina</strong>
+<div style="font-size:12px;color:#444;">
+envoie-moi des messages anonymes !
+</div>
+</div>
+
+<form id="form" action="https://formspree.io/f/xykodend" method="POST">
+
+<input type="hidden" name="name" id="hiddenName">
+
+<textarea name="message" placeholder="Écris-moi un message..." required></textarea>
+
+<button type="submit">Envoyer !</button>
+
+<div class="anonymous-text">
+🔒 Questions-réponses anonymes
+</div>
+
+</form>
+
+<div class="footer-links">
+Terms &nbsp;&nbsp;&nbsp; Privacy
+</div>
+
+</div>
+
+<!-- SUCCESS -->
+
+<div class="success-screen" id="successScreen">
+
+<div class="check-circle">
+<span>✔</span>
+</div>
+
+<div class="success-title">
+Envoyé !
+</div>
+
+<button class="close-btn" onclick="closeSite()">
+Fermer
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+let userName="Anonyme";
+
+function goNext(){
+
+let input=document.getElementById("fbName").value.trim();
+
+if(input!==""){
+userName=input;
+}
+
+document.getElementById("hiddenName").value=userName;
+
+document.getElementById("page1").style.display="none";
+document.getElementById("page2").style.display="flex";
+}
+
+const form=document.getElementById("form");
+
+form.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+const data=new FormData(form);
+
+fetch(form.action,{
+method:form.method,
+body:data,
+headers:{'Accept':'application/json'}
+})
+.then(response=>{
+
+if(response.ok){
+
+document.getElementById("contentBox").style.display="none";
+document.getElementById("successScreen").style.display="flex";
+
+}else{
+alert("Erreur d'envoi");
+}
+
+})
+.catch(()=>{
+alert("Erreur réseau");
+});
+
+});
+
+/* fermeture page */
+
+function closeSite(){
+
+window.open('','_self');
+window.close();
+location.href="about:blank";
+
+}
+
+</script>
+
+</body>
+</html>
